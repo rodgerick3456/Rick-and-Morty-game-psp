@@ -1,0 +1,23 @@
+name: Build PSP EBOOT
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: ghcr.io/pspdev/pspdev:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: make
+      - name: Package
+        run: |
+          mkdir -p dist/PSP/GAME/RickMortyFan
+          cp EBOOT.PBP dist/PSP/GAME/RickMortyFan/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RickMortyFan-PSP
+          path: dist
